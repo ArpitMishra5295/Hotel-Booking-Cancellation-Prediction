@@ -1,0 +1,330 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics Dashboard{% endblock %}
+{% block body_class %}page-dashboard{% endblock %}
+
+{% block content %}
+
+<!-- ============ PAGE HEADER ============ -->
+<section class="sw-page-header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+            <div>
+                <span class="sw-eyebrow on-dark"><span class="dot"></span> Live analytics</span>
+                <h1 class="mt-3 mb-2">Analytics Dashboard</h1>
+                <p class="mb-0 sw-page-header-lead">
+                    A full view of booking volume, cancellation drivers and revenue signals
+                    across your portfolio &mdash; updated as new bookings come in.
+                </p>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn sw-btn-outline-light">
+                    <i class="bi bi-download"></i> Export Report
+                </button>
+                <a href="{{ url_for('prediction') }}" class="btn sw-btn-accent">
+                    <i class="bi bi-lightning-charge-fill"></i> Predict Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+
+    <!-- ============ FILTER BAR ============ -->
+    <div class="sw-card p-4 sw-reveal sw-filter-bar">
+        <div class="row g-3 align-items-end">
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label" for="filterHotel">Hotel Type</label>
+                <select class="form-select" id="filterHotel">
+                    <option selected>All Hotels</option>
+                    <option>City Hotel</option>
+                    <option>Resort Hotel</option>
+                </select>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label" for="filterRange">Date Range</label>
+                <select class="form-select" id="filterRange">
+                    <option>Last 7 Days</option>
+                    <option selected>Last 30 Days</option>
+                    <option>Last Quarter</option>
+                    <option>Year to Date</option>
+                </select>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label" for="filterSegment">Market Segment</label>
+                <select class="form-select" id="filterSegment">
+                    <option selected>All Segments</option>
+                    <option>Online TA</option>
+                    <option>Direct</option>
+                    <option>Corporate</option>
+                    <option>Groups</option>
+                </select>
+            </div>
+            <div class="col-lg-3 col-md-6 d-flex gap-2">
+                <button type="button" class="btn sw-btn-primary-solid flex-fill">
+                    <i class="bi bi-funnel-fill"></i> Apply
+                </button>
+                <button type="button" class="btn btn-outline-secondary">
+                    Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ KPI CARDS ============ -->
+    <div class="row g-4 mt-1">
+        <div class="col-lg-3 col-md-6 sw-reveal sw-reveal-delay-1">
+            <div class="sw-kpi-card">
+                <span class="sw-kpi-icon navy"><i class="bi bi-journal-check"></i></span>
+                <div>
+                    <div class="sw-kpi-label">Total Bookings</div>
+                    <div class="sw-kpi-value"><span class="sw-counter" data-target="119210">0</span></div>
+                    <span class="sw-kpi-delta up"><i class="bi bi-arrow-up-short"></i> 4.2% vs last month</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 sw-reveal sw-reveal-delay-2">
+            <div class="sw-kpi-card">
+                <span class="sw-kpi-icon danger"><i class="bi bi-x-circle"></i></span>
+                <div>
+                    <div class="sw-kpi-label">Cancelled Bookings</div>
+                    <div class="sw-kpi-value"><span class="sw-counter" data-target="44199">0</span></div>
+                    <span class="sw-kpi-delta down"><i class="bi bi-arrow-down-short"></i> 1.8% vs last month</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 sw-reveal sw-reveal-delay-3">
+            <div class="sw-kpi-card">
+                <span class="sw-kpi-icon success"><i class="bi bi-check-circle"></i></span>
+                <div>
+                    <div class="sw-kpi-label">Confirmed Bookings</div>
+                    <div class="sw-kpi-value"><span class="sw-counter" data-target="75011">0</span></div>
+                    <span class="sw-kpi-delta up"><i class="bi bi-arrow-up-short"></i> 6.1% vs last month</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 sw-reveal sw-reveal-delay-4">
+            <div class="sw-kpi-card">
+                <span class="sw-kpi-icon gold"><i class="bi bi-currency-dollar"></i></span>
+                <div>
+                    <div class="sw-kpi-label">Average ADR</div>
+                    <div class="sw-kpi-value">$<span class="sw-counter" data-target="101.8" data-decimals="1">0</span></div>
+                    <span class="sw-kpi-delta up"><i class="bi bi-arrow-up-short"></i> 2.4% vs last month</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ CHART GRID ============ -->
+    <div class="row g-4 mt-1 mb-2">
+
+        <!-- Monthly Bookings -->
+        <div class="col-lg-6 sw-reveal sw-reveal-delay-1">
+            <div class="sw-chart-card">
+                <div class="sw-chart-card-header">
+                    <div>
+                        <h3>Monthly Bookings</h3>
+                        <div class="sw-chart-sub">Booking volume across the calendar year</div>
+                    </div>
+                    <button type="button" class="sw-chart-menu"><i class="bi bi-three-dots"></i></button>
+                </div>
+                <div class="sw-chart-placeholder">
+                    <i class="bi bi-bar-chart-line"></i>
+                    <span class="ph-title">Monthly bookings chart renders here</span>
+                    <span class="ph-note">Connects to live booking data via the Flask backend</span>
+                </div>
+                <div class="sw-chart-legend">
+                    <span class="legend-item"><span class="swatch c1"></span> Bookings</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lead Time Distribution -->
+        <div class="col-lg-6 sw-reveal sw-reveal-delay-2">
+            <div class="sw-chart-card">
+                <div class="sw-chart-card-header">
+                    <div>
+                        <h3>Lead Time Distribution</h3>
+                        <div class="sw-chart-sub">Days between booking and arrival</div>
+                    </div>
+                    <button type="button" class="sw-chart-menu"><i class="bi bi-three-dots"></i></button>
+                </div>
+                <div class="sw-chart-placeholder">
+                    <i class="bi bi-hourglass-split"></i>
+                    <span class="ph-title">Lead time histogram renders here</span>
+                    <span class="ph-note">Longer lead times correlate with higher cancellation risk</span>
+                </div>
+                <div class="sw-chart-legend">
+                    <span class="legend-item"><span class="swatch c2"></span> Cancelled</span>
+                    <span class="legend-item"><span class="swatch c1"></span> Not Cancelled</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Segment Analysis -->
+        <div class="col-lg-6 sw-reveal sw-reveal-delay-1">
+            <div class="sw-chart-card">
+                <div class="sw-chart-card-header">
+                    <div>
+                        <h3>Market Segment Analysis</h3>
+                        <div class="sw-chart-sub">Cancellation rate by booking source</div>
+                    </div>
+                    <button type="button" class="sw-chart-menu"><i class="bi bi-three-dots"></i></button>
+                </div>
+                <div class="sw-chart-placeholder">
+                    <i class="bi bi-pie-chart"></i>
+                    <span class="ph-title">Market segment breakdown renders here</span>
+                    <span class="ph-note">Online TA and Groups show the highest cancellation share</span>
+                </div>
+                <div class="sw-chart-legend">
+                    <span class="legend-item"><span class="swatch c1"></span> Online TA</span>
+                    <span class="legend-item"><span class="swatch c2"></span> Direct</span>
+                    <span class="legend-item"><span class="swatch c3"></span> Corporate</span>
+                    <span class="legend-item"><span class="swatch c7"></span> Other</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Type Analysis -->
+        <div class="col-lg-6 sw-reveal sw-reveal-delay-2">
+            <div class="sw-chart-card">
+                <div class="sw-chart-card-header">
+                    <div>
+                        <h3>Customer Type Analysis</h3>
+                        <div class="sw-chart-sub">Transient vs. group vs. contract guests</div>
+                    </div>
+                    <button type="button" class="sw-chart-menu"><i class="bi bi-three-dots"></i></button>
+                </div>
+                <div class="sw-chart-placeholder">
+                    <i class="bi bi-people"></i>
+                    <span class="ph-title">Customer type chart renders here</span>
+                    <span class="ph-note">Transient guests cancel more often than group bookings</span>
+                </div>
+                <div class="sw-chart-legend">
+                    <span class="legend-item"><span class="swatch c1"></span> Transient</span>
+                    <span class="legend-item"><span class="swatch c2"></span> Contract</span>
+                    <span class="legend-item"><span class="swatch c3"></span> Group</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Country Distribution -->
+        <div class="col-lg-4 sw-reveal sw-reveal-delay-1">
+            <div class="sw-chart-card">
+                <div class="sw-chart-card-header">
+                    <div>
+                        <h3>Country Distribution</h3>
+                        <div class="sw-chart-sub">Top guest countries of origin</div>
+                    </div>
+                    <button type="button" class="sw-chart-menu"><i class="bi bi-three-dots"></i></button>
+                </div>
+                <div class="sw-chart-placeholder">
+                    <i class="bi bi-globe-americas"></i>
+                    <span class="ph-title">Country breakdown renders here</span>
+                    <span class="ph-note">Ranked by booking volume</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deposit Type -->
+        <div class="col-lg-4 sw-reveal sw-reveal-delay-2">
+            <div class="sw-chart-card">
+                <div class="sw-chart-card-header">
+                    <div>
+                        <h3>Deposit Type</h3>
+                        <div class="sw-chart-sub">Cancellation rate by deposit policy</div>
+                    </div>
+                    <button type="button" class="sw-chart-menu"><i class="bi bi-three-dots"></i></button>
+                </div>
+                <div class="sw-chart-placeholder">
+                    <i class="bi bi-wallet2"></i>
+                    <span class="ph-title">Deposit type chart renders here</span>
+                    <span class="ph-note">Non-Refund bookings show the sharpest risk spike</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reservation Status -->
+        <div class="col-lg-4 sw-reveal sw-reveal-delay-3">
+            <div class="sw-chart-card">
+                <div class="sw-chart-card-header">
+                    <div>
+                        <h3>Reservation Status</h3>
+                        <div class="sw-chart-sub">Check-out vs. cancelled vs. no-show</div>
+                    </div>
+                    <button type="button" class="sw-chart-menu"><i class="bi bi-three-dots"></i></button>
+                </div>
+                <div class="sw-chart-placeholder">
+                    <i class="bi bi-check2-circle"></i>
+                    <span class="ph-title">Reservation status chart renders here</span>
+                    <span class="ph-note">Final outcome across all tracked bookings</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Special Requests -->
+        <div class="col-lg-6 sw-reveal sw-reveal-delay-1">
+            <div class="sw-chart-card">
+                <div class="sw-chart-card-header">
+                    <div>
+                        <h3>Special Requests</h3>
+                        <div class="sw-chart-sub">Cancellation rate by number of requests</div>
+                    </div>
+                    <button type="button" class="sw-chart-menu"><i class="bi bi-three-dots"></i></button>
+                </div>
+                <div class="sw-chart-placeholder">
+                    <i class="bi bi-chat-square-text"></i>
+                    <span class="ph-title">Special requests chart renders here</span>
+                    <span class="ph-note">More requests strongly correlate with fewer cancellations</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADR Distribution -->
+        <div class="col-lg-6 sw-reveal sw-reveal-delay-2">
+            <div class="sw-chart-card">
+                <div class="sw-chart-card-header">
+                    <div>
+                        <h3>ADR Distribution</h3>
+                        <div class="sw-chart-sub">Average Daily Rate by hotel type</div>
+                    </div>
+                    <button type="button" class="sw-chart-menu"><i class="bi bi-three-dots"></i></button>
+                </div>
+                <div class="sw-chart-placeholder">
+                    <i class="bi bi-currency-exchange"></i>
+                    <span class="ph-title">ADR distribution chart renders here</span>
+                    <span class="ph-note">City Hotel commands a higher median rate</span>
+                </div>
+                <div class="sw-chart-legend">
+                    <span class="legend-item"><span class="swatch c1"></span> Resort Hotel</span>
+                    <span class="legend-item"><span class="swatch c2"></span> City Hotel</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Heatmap Placeholder (full width) -->
+        <div class="col-12 sw-reveal">
+            <div class="sw-chart-card">
+                <div class="sw-chart-card-header">
+                    <div>
+                        <h3>Feature Correlation Heatmap</h3>
+                        <div class="sw-chart-sub">How booking attributes relate to cancellation and each other</div>
+                    </div>
+                    <button type="button" class="sw-chart-menu"><i class="bi bi-three-dots"></i></button>
+                </div>
+                <div class="sw-chart-placeholder lg">
+                    <i class="bi bi-grid-3x3"></i>
+                    <span class="ph-title">Correlation heatmap renders here</span>
+                    <span class="ph-note">Lead time, deposit type and ADR carry the strongest signal</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

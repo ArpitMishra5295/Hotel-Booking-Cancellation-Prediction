@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+
+<!-- ============ HERO ============ -->
+<section class="sw-hero">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+
+            <div class="col-lg-6 sw-hero-content">
+                <span class="sw-eyebrow on-dark">
+                    <span class="dot"></span> Built for hotel revenue teams
+                </span>
+
+                <h1 class="mt-4 mb-4">
+                    AI Powered Hotel Booking<br>
+                    <span class="highlight">Cancellation Analytics</span>
+                </h1>
+
+                <p class="sw-lead on-dark">
+                    Predict hotel booking cancellations using Machine Learning and gain
+                    valuable business insights through interactive analytics — so your team
+                    can act before a room goes unsold, not after.
+                </p>
+
+                <div class="sw-hero-actions mt-4">
+                    <a href="{{ url_for('prediction') }}" class="btn sw-btn-accent">
+                        <i class="bi bi-lightning-charge-fill"></i> Predict Now
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="btn sw-btn-outline-light">
+                        <i class="bi bi-bar-chart-line"></i> Explore Dashboard
+                    </a>
+                </div>
+
+                <div class="sw-hero-trustbar">
+                    <div class="item"><i class="bi bi-cpu"></i> Random Forest classifier</div>
+                    <div class="item"><i class="bi bi-graph-up"></i> 95%+ ROC-AUC</div>
+                    <div class="item"><i class="bi bi-shield-lock"></i> Built on real booking data</div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 sw-hero-visual">
+                <div class="sw-hero-card">
+                    <div class="sw-hero-card-header">
+                        <div>
+                            <div class="sw-hero-card-meta text-uppercase">Booking #48213</div>
+                            <div class="sw-hero-card-title">City Hotel &middot; Deluxe Room</div>
+                        </div>
+                        <span class="sw-badge-soft danger"><i class="bi bi-exclamation-triangle-fill"></i> High Risk</span>
+                    </div>
+
+                    <div class="risk-ring gauge-ring" data-percent="68">
+                        <div class="risk-value gauge-value">
+                            <span class="num">68%</span>
+                            <span class="lbl">Cancellation Risk</span>
+                        </div>
+                    </div>
+
+                    <div class="sw-hero-mini-row">
+                        <div class="sw-hero-mini">
+                            <span class="val">214</span>
+                            <span class="lbl">Lead Time (days)</span>
+                        </div>
+                        <div class="sw-hero-mini">
+                            <span class="val">$142</span>
+                            <span class="lbl">ADR</span>
+                        </div>
+                        <div class="sw-hero-mini">
+                            <span class="val">Non-Refund</span>
+                            <span class="lbl">Deposit Type</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="sw-section" id="features">
+    <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+            <div class="col-lg-7 sw-reveal">
+                <span class="sw-eyebrow"><span class="dot"></span> Platform capabilities</span>
+                <h2 class="mt-3 mb-3">Everything a revenue team needs to get ahead of cancellations</h2>
+                <p class="sw-lead mx-auto">
+                    StayWise AI turns raw booking data into a running risk assessment, so
+                    every decision — from overbooking to outreach — is backed by evidence.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 sw-reveal sw-reveal-delay-1">
+                <div class="sw-feature-card">
+                    <span class="sw-feature-icon"><i class="bi bi-graph-up-arrow"></i></span>
+                    <h3>Booking Prediction</h3>
+                    <p>Score every incoming reservation for cancellation risk the moment
+                       it's made, using a model trained on over 119,000 real hotel bookings.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 sw-reveal sw-reveal-delay-2">
+                <div class="sw-feature-card">
+                    <span class="sw-feature-icon"><i class="bi bi-clipboard-data"></i></span>
+                    <h3>Business Intelligence</h3>
+                    <p>See cancellation patterns by market segment, deposit type, lead time
+                       and season, laid out the way your GM actually thinks about occupancy.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 sw-reveal sw-reveal-delay-3">
+                <div class="sw-feature-card">
+                    <span class="sw-feature-icon"><i class="bi bi-diagram-3"></i></span>
+                    <h3>Interactive Analytics</h3>
+                    <p>Drill into the dashboard by hotel, channel or customer type to
+                       find exactly where cancellation risk is concentrated right now.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 sw-reveal sw-reveal-delay-4">
+                <div class="sw-feature-card">
+                    <span class="sw-feature-icon"><i class="bi bi-cash-stack"></i></span>
+                    <h3>Revenue Optimization</h3>
+                    <p>Turn risk scores into action — targeted deposits, confirmation
+                       nudges or smarter overbooking — before a cancellation costs you the room.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="sw-section sw-section-tight sw-section-tint">
+    <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+            <div class="col-lg-7 sw-reveal">
+                <span class="sw-eyebrow"><span class="dot"></span> How it works</span>
+                <h2 class="mt-3 mb-3">From raw booking data to a risk score, in three steps</h2>
+                <p class="sw-lead mx-auto">
+                    The same pipeline running behind every prediction on this platform.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4 sw-steps">
+            <div class="col-lg-4 sw-reveal sw-reveal-delay-1">
+                <div class="sw-step-card">
+                    <span class="sw-step-connector"></span>
+                    <span class="sw-step-number">01</span>
+                    <h3>Collect Booking Data</h3>
+                    <p>Every reservation's details — lead time, deposit type, market
+                       segment, guest history and more — are pulled together into a
+                       single structured record.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 sw-reveal sw-reveal-delay-2">
+                <div class="sw-step-card">
+                    <span class="sw-step-connector"></span>
+                    <span class="sw-step-number">02</span>
+                    <h3>Analyze Patterns</h3>
+                    <p>The model weighs each feature against thousands of historical
+                       bookings to find the combinations that have actually led to
+                       cancellations before.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 sw-reveal sw-reveal-delay-3">
+                <div class="sw-step-card">
+                    <span class="sw-step-number">03</span>
+                    <h3>Predict Cancellation Risk</h3>
+                    <p>A risk score and recommendation are returned instantly — low,
+                       medium or high — with the factors driving that score, ready to
+                       act on.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="sw-stats-band py-5">
+    <div class="container py-4">
+        <div class="row justify-content-center text-center mb-4">
+            <div class="col-lg-7 sw-reveal">
+                <span class="sw-eyebrow on-dark"><span class="dot"></span> By the numbers</span>
+                <h2 class="mt-3 sw-heading-on-dark">Trained on real hotel booking behavior</h2>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-6 sw-reveal sw-reveal-delay-1">
+                <div class="sw-stat-card">
+                    <span class="sw-stat-icon"><i class="bi bi-journal-check"></i></span>
+                    <div class="sw-stat-number">
+                        <span class="sw-counter" data-target="119210" data-decimals="0">0</span>
+                        <span class="suffix">+</span>
+                    </div>
+                    <div class="sw-stat-label">Total Bookings Analyzed</div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-6 sw-reveal sw-reveal-delay-2">
+                <div class="sw-stat-card">
+                    <span class="sw-stat-icon"><i class="bi bi-x-octagon"></i></span>
+                    <div class="sw-stat-number">
+                        <span class="sw-counter" data-target="37" data-decimals="0">0</span>
+                        <span class="suffix">%</span>
+                    </div>
+                    <div class="sw-stat-label">Cancellation Rate</div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-6 sw-reveal sw-reveal-delay-3">
+                <div class="sw-stat-card">
+                    <span class="sw-stat-icon"><i class="bi bi-currency-dollar"></i></span>
+                    <div class="sw-stat-number">
+                        <span class="suffix">$</span>
+                        <span class="sw-counter" data-target="101.8" data-decimals="1">0</span>
+                    </div>
+                    <div class="sw-stat-label">Average Daily Rate (ADR)</div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-6 sw-reveal sw-reveal-delay-4">
+                <div class="sw-stat-card">
+                    <span class="sw-stat-icon"><i class="bi bi-emoji-smile"></i></span>
+                    <div class="sw-stat-number">
+                        <span class="sw-counter" data-target="94" data-decimals="0">0</span>
+                        <span class="suffix">%</span>
+                    </div>
+                    <div class="sw-stat-label">Customer Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="sw-section-tight">
+    <div class="container">
+        <div class="sw-reveal sw-cta-banner">
+            <span class="sw-eyebrow on-dark mb-3"><span class="dot"></span> Ready when you are</span>
+            <h2 class="mt-3 mb-3 sw-heading-on-dark">Score your next booking in under a minute</h2>
+            <p class="sw-lead on-dark mx-auto mb-4">
+                Enter a booking's details and get a cancellation risk score, backed
+                by the same model behind every chart on this platform.
+            </p>
+            <a href="{{ url_for('prediction') }}" class="btn sw-btn-accent">
+                <i class="bi bi-lightning-charge-fill"></i> Predict Now
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

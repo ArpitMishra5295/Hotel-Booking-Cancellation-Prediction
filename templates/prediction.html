@@ -1,0 +1,323 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction{% endblock %}
+{% block body_class %}page-prediction{% endblock %}
+
+{% block content %}
+
+<!-- ============ PAGE HEADER ============ -->
+<section class="sw-page-header">
+    <div class="container">
+        <span class="sw-eyebrow on-dark"><span class="dot"></span> Live scoring</span>
+        <h1 class="mt-3 mb-2">Predict a Booking's Cancellation Risk</h1>
+        <p class="mb-0 sw-page-header-lead">
+            Enter the booking details below and StayWise AI will estimate the
+            likelihood of cancellation, along with a recommended next step.
+        </p>
+    </div>
+</section>
+
+<div class="container sw-section-tight">
+    <form id="predictionForm" class="row g-4 needs-validation" method="POST"
+          action="{{ url_for('prediction') }}" novalidate>
+
+        <!-- ============ FORM COLUMN ============ -->
+        <div class="col-lg-8">
+            <div class="sw-form-card sw-reveal">
+
+                <!-- Stay Details -->
+                <div class="sw-form-section-title">
+                    <i class="bi bi-calendar-week"></i> Stay Details
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label" for="hotelType">Hotel Type</label>
+                        <select class="form-select" id="hotelType" name="hotel" required>
+                            <option value="" selected disabled>Select hotel type</option>
+                            <option value="City Hotel">City Hotel</option>
+                            <option value="Resort Hotel">Resort Hotel</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a hotel type.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="arrivalMonth">Arrival Month</label>
+                        <select class="form-select" id="arrivalMonth" name="arrival_date_month" required>
+                            <option value="" selected disabled>Select month</option>
+                            <option>January</option><option>February</option><option>March</option>
+                            <option>April</option><option>May</option><option>June</option>
+                            <option>July</option><option>August</option><option>September</option>
+                            <option>October</option><option>November</option><option>December</option>
+                        </select>
+                        <div class="invalid-feedback">Please select an arrival month.</div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="leadTime">Lead Time (days)</label>
+                        <input type="number" class="form-control" id="leadTime" name="lead_time"
+                               min="0" max="800" placeholder="e.g. 120" required>
+                        <div class="invalid-feedback">Enter the number of days before arrival.</div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="weekendNights">Weekend Nights</label>
+                        <input type="number" class="form-control" id="weekendNights" name="stays_in_weekend_nights"
+                               min="0" max="20" value="1" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="weekNights">Week Nights</label>
+                        <input type="number" class="form-control" id="weekNights" name="stays_in_week_nights"
+                               min="0" max="40" value="2" required>
+                    </div>
+                </div>
+
+                <!-- Guest Details -->
+                <div class="sw-form-section-title">
+                    <i class="bi bi-people"></i> Guest Details
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label class="form-label" for="adults">Adults</label>
+                        <input type="number" class="form-control" id="adults" name="adults"
+                               min="1" max="10" value="2" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="children">Children</label>
+                        <input type="number" class="form-control" id="children" name="children"
+                               min="0" max="10" value="0" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="babies">Babies</label>
+                        <input type="number" class="form-control" id="babies" name="babies"
+                               min="0" max="10" value="0" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="mealPlan">Meal Plan</label>
+                        <select class="form-select" id="mealPlan" name="meal" required>
+                            <option value="" selected disabled>Select meal plan</option>
+                            <option value="BB">Bed &amp; Breakfast (BB)</option>
+                            <option value="HB">Half Board (HB)</option>
+                            <option value="FB">Full Board (FB)</option>
+                            <option value="SC">Self Catering (SC)</option>
+                            <option value="Undefined">Undefined</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a meal plan.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="country">Country</label>
+                        <select class="form-select" id="country" name="country" required>
+                            <option value="" selected disabled>Select country</option>
+                            <option value="PRT">Portugal (PRT)</option>
+                            <option value="GBR">United Kingdom (GBR)</option>
+                            <option value="FRA">France (FRA)</option>
+                            <option value="ESP">Spain (ESP)</option>
+                            <option value="DEU">Germany (DEU)</option>
+                            <option value="ITA">Italy (ITA)</option>
+                            <option value="IRL">Ireland (IRL)</option>
+                            <option value="BEL">Belgium (BEL)</option>
+                            <option value="NLD">Netherlands (NLD)</option>
+                            <option value="USA">United States (USA)</option>
+                            <option value="CHN">China (CHN)</option>
+                            <option value="BRA">Brazil (BRA)</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a country.</div>
+                    </div>
+                </div>
+
+                <!-- Booking Source -->
+                <div class="sw-form-section-title">
+                    <i class="bi bi-signpost-split"></i> Booking Source
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label class="form-label" for="marketSegment">Market Segment</label>
+                        <select class="form-select" id="marketSegment" name="market_segment" required>
+                            <option value="" selected disabled>Select segment</option>
+                            <option>Direct</option>
+                            <option>Corporate</option>
+                            <option>Online TA</option>
+                            <option>Offline TA/TO</option>
+                            <option>Complementary</option>
+                            <option>Groups</option>
+                            <option>Aviation</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a market segment.</div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="distributionChannel">Distribution Channel</label>
+                        <select class="form-select" id="distributionChannel" name="distribution_channel" required>
+                            <option value="" selected disabled>Select channel</option>
+                            <option>Direct</option>
+                            <option>Corporate</option>
+                            <option>TA/TO</option>
+                            <option>GDS</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a distribution channel.</div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="customerType">Customer Type</label>
+                        <select class="form-select" id="customerType" name="customer_type" required>
+                            <option value="" selected disabled>Select type</option>
+                            <option>Transient</option>
+                            <option>Transient-Party</option>
+                            <option>Contract</option>
+                            <option>Group</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a customer type.</div>
+                    </div>
+                </div>
+
+                <!-- Guest History -->
+                <div class="sw-form-section-title">
+                    <i class="bi bi-clock-history"></i> Guest History
+                </div>
+                <div class="row g-3 mb-4 align-items-center">
+                    <div class="col-md-4">
+                        <label class="form-label d-block" for="repeatedGuest">Repeated Guest</label>
+                        <div class="form-check form-switch mt-2">
+                            <input class="form-check-input" type="checkbox" role="switch"
+                                   id="repeatedGuest" name="is_repeated_guest" value="1">
+                            <label class="form-check-label" for="repeatedGuest">
+                                This guest has booked with us before
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="previousCancellations">Previous Cancellations</label>
+                        <input type="number" class="form-control" id="previousCancellations"
+                               name="previous_cancellations" min="0" max="50" value="0" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="previousBookingsNotCanceled">Previous Successful Bookings</label>
+                        <input type="number" class="form-control" id="previousBookingsNotCanceled"
+                               name="previous_bookings_not_canceled" min="0" max="80" value="0" required>
+                    </div>
+                </div>
+
+                <!-- Room & Booking Info -->
+                <div class="sw-form-section-title">
+                    <i class="bi bi-door-open"></i> Room &amp; Booking Info
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label class="form-label" for="reservedRoomType">Reserved Room Type</label>
+                        <select class="form-select" id="reservedRoomType" name="reserved_room_type" required>
+                            <option value="" selected disabled>Select type</option>
+                            <option>A</option><option>B</option><option>C</option><option>D</option>
+                            <option>E</option><option>F</option><option>G</option><option>H</option><option>L</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a reserved room type.</div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="assignedRoomType">Assigned Room Type</label>
+                        <select class="form-select" id="assignedRoomType" name="assigned_room_type" required>
+                            <option value="" selected disabled>Select type</option>
+                            <option>A</option><option>B</option><option>C</option><option>D</option>
+                            <option>E</option><option>F</option><option>G</option><option>H</option><option>L</option>
+                        </select>
+                        <div class="invalid-feedback">Please select an assigned room type.</div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="bookingChanges">Booking Changes</label>
+                        <input type="number" class="form-control" id="bookingChanges" name="booking_changes"
+                               min="0" max="30" value="0" required>
+                    </div>
+                </div>
+
+                <!-- Payment & Preferences -->
+                <div class="sw-form-section-title">
+                    <i class="bi bi-credit-card"></i> Payment &amp; Preferences
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="depositType">Deposit Type</label>
+                        <select class="form-select" id="depositType" name="deposit_type" required>
+                            <option value="" selected disabled>Select deposit type</option>
+                            <option>No Deposit</option>
+                            <option>Non Refund</option>
+                            <option>Refundable</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a deposit type.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="adr">Average Daily Rate</label>
+                        <div class="sw-input-group-icon">
+                            <i class="bi bi-currency-dollar"></i>
+                            <input type="number" class="form-control" id="adr" name="adr"
+                                   min="0" max="1000" step="0.01" placeholder="e.g. 110.50" required>
+                        </div>
+                        <div class="invalid-feedback">Enter the average daily rate.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="parkingSpaces">Required Parking Spaces</label>
+                        <input type="number" class="form-control" id="parkingSpaces"
+                               name="required_car_parking_spaces" min="0" max="5" value="0" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="specialRequests">Special Requests</label>
+                        <input type="number" class="form-control" id="specialRequests"
+                               name="total_of_special_requests" min="0" max="5" value="0" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn sw-btn-accent sw-predict-btn mt-4">
+                    <i class="bi bi-lightning-charge-fill"></i> Predict Cancellation Risk
+                </button>
+                <p class="mt-3 mb-0 sw-form-micro-note">
+                    <i class="bi bi-shield-check"></i> Booking data is scored instantly and is not stored.
+                </p>
+            </div>
+        </div>
+
+        <!-- ============ RESULT COLUMN ============ -->
+        <div class="col-lg-4">
+            <div class="sw-result-card sw-reveal">
+
+                <span class="sw-eyebrow on-dark mb-3">
+                    <span class="dot"></span> {{ result_label | default('Sample Prediction') }}
+                </span>
+
+                <div class="sw-result-status risk-{{ risk_level | default('High') | lower }}">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <span>{{ booking_status | default('Likely to Cancel') }}</span>
+                </div>
+
+                <div class="sw-result-gauge">
+                    <div class="gauge-ring" data-percent="{{ cancellation_probability | default(68) }}">
+                        <div class="gauge-value">
+                            <span class="num">{{ cancellation_probability | default(68) }}%</span>
+                            <span class="lbl">Cancellation Probability</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sw-result-row">
+                    <span class="lbl">Booking Status</span>
+                    <span class="val">{{ booking_status | default('Likely to Cancel') }}</span>
+                </div>
+                <div class="sw-result-row">
+                    <span class="lbl">Risk Level</span>
+                    <span class="val">{{ risk_level | default('High') }}</span>
+                </div>
+                <div class="sw-result-row">
+                    <span class="lbl">Model Confidence</span>
+                    <span class="val">{{ model_confidence | default(95.2) }}%</span>
+                </div>
+
+                <div class="sw-recommendation">
+                    <i class="bi bi-lightbulb-fill"></i>
+                    <div>
+                        <strong>Recommendation:</strong>
+                        {{ recommendation | default('This booking shows a high combined risk from its long lead time and Non-Refund deposit type. Consider a confirmation call 48 hours before arrival, and hold a short release window before treating the room as guaranteed occupied.') }}
+                    </div>
+                </div>
+
+                <p class="mt-4 mb-0 sw-result-micro-note">
+                    Showing a sample result. Submit the form to generate a live prediction
+                    once connected to the model backend.
+                </p>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

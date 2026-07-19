@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}About{% endblock %}
+{% block body_class %}page-about{% endblock %}
+
+{% block content %}
+
+<!-- ============ PAGE HEADER ============ -->
+<section class="sw-page-header">
+    <div class="container">
+        <span class="sw-eyebrow on-dark"><span class="dot"></span> About the project</span>
+        <h1 class="mt-3 mb-2">Behind StayWise AI</h1>
+        <p class="mb-0 sw-page-header-lead">
+            The problem, the data, the modeling pipeline, and the stack behind this platform.
+        </p>
+    </div>
+</section>
+
+<div class="container sw-section-tight">
+
+    <!-- ============ PROBLEM STATEMENT ============ -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-9 sw-reveal">
+            <span class="sw-eyebrow"><span class="dot"></span> The problem</span>
+            <h2 class="mt-3 mb-3">Why cancellations are a revenue problem, not just a scheduling one</h2>
+            <p class="sw-lead sw-lead-full">
+                Hotel booking cancellations are one of the largest, most avoidable sources of
+                lost revenue in hospitality &mdash; a cancelled room, especially one cancelled
+                close to arrival, is often difficult or impossible to resell. Most hotels find
+                out a booking was never going to happen only when it's already too late to
+                react. StayWise AI exists to close that gap: by predicting, at the moment of
+                booking, which reservations are likely to be cancelled, revenue and operations
+                teams can take proactive steps &mdash; targeted deposits, confirmation outreach,
+                or smarter overbooking &mdash; long before the arrival date arrives empty-handed.
+            </p>
+        </div>
+    </div>
+
+    <!-- ============ DATASET INFORMATION ============ -->
+    <div class="row justify-content-center mb-5" id="dataset">
+        <div class="col-lg-9 sw-reveal">
+            <span class="sw-eyebrow"><span class="dot"></span> The data</span>
+            <h2 class="mt-3 mb-3">Dataset Information</h2>
+            <p class="sw-lead sw-lead-full mb-4">
+                The prediction model behind this platform was trained on a real-world hotel
+                booking dataset covering reservations at a City Hotel and a Resort Hotel,
+                including everything from lead time and deposit type to guest history and
+                special requests.
+            </p>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-3 col-6">
+                    <div class="sw-kpi-card">
+                        <span class="sw-kpi-icon navy"><i class="bi bi-journal-check"></i></span>
+                        <div>
+                            <div class="sw-kpi-label">Booking Records</div>
+                            <div class="sw-kpi-value"><span class="sw-counter" data-target="119390">0</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="sw-kpi-card">
+                        <span class="sw-kpi-icon gold"><i class="bi bi-columns-gap"></i></span>
+                        <div>
+                            <div class="sw-kpi-label">Features</div>
+                            <div class="sw-kpi-value"><span class="sw-counter" data-target="32">0</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="sw-kpi-card">
+                        <span class="sw-kpi-icon success"><i class="bi bi-building"></i></span>
+                        <div>
+                            <div class="sw-kpi-label">Hotel Types</div>
+                            <div class="sw-kpi-value"><span class="sw-counter" data-target="2">0</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="sw-kpi-card">
+                        <span class="sw-kpi-icon danger"><i class="bi bi-x-octagon"></i></span>
+                        <div>
+                            <div class="sw-kpi-label">Cancellation Rate</div>
+                            <div class="sw-kpi-value"><span class="sw-counter" data-target="37">0</span>%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sw-about-card">
+                <h4 class="mb-3 sw-about-card-title">Key feature groups used by the model</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <p class="mb-2"><i class="bi bi-check-circle-fill sw-text-accent"></i> Stay details &mdash; lead time, arrival date, length of stay</p>
+                        <p class="mb-2"><i class="bi bi-check-circle-fill sw-text-accent"></i> Guest details &mdash; adults, children, babies, meal plan, country</p>
+                        <p class="mb-0"><i class="bi bi-check-circle-fill sw-text-accent"></i> Booking source &mdash; market segment, distribution channel, customer type</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-2"><i class="bi bi-check-circle-fill sw-text-accent"></i> Guest history &mdash; previous cancellations, repeat status</p>
+                        <p class="mb-2"><i class="bi bi-check-circle-fill sw-text-accent"></i> Room &amp; booking info &mdash; room type, booking changes</p>
+                        <p class="mb-0"><i class="bi bi-check-circle-fill sw-text-accent"></i> Payment &amp; preferences &mdash; deposit type, ADR, special requests</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ML WORKFLOW ============ -->
+    <div class="row justify-content-center mb-5" id="workflow">
+        <div class="col-lg-9 sw-reveal">
+            <span class="sw-eyebrow"><span class="dot"></span> The pipeline</span>
+            <h2 class="mt-3 mb-4">Machine Learning Workflow</h2>
+
+            <div class="sw-timeline">
+                <div class="sw-timeline-item">
+                    <h4>1. Data Collection</h4>
+                    <p>Gathered 119,390 real hotel booking records covering both City
+                       and Resort hotels, spanning multiple years of reservations.</p>
+                </div>
+                <div class="sw-timeline-item">
+                    <h4>2. Data Cleaning &amp; EDA</h4>
+                    <p>Removed duplicate and invalid rows, imputed missing values, and
+                       explored 15+ visualizations to uncover the strongest cancellation drivers.</p>
+                </div>
+                <div class="sw-timeline-item">
+                    <h4>3. Feature Engineering</h4>
+                    <p>Engineered new features such as total nights and total guests,
+                       encoded categorical variables, and capped outliers in ADR and lead time.</p>
+                </div>
+                <div class="sw-timeline-item">
+                    <h4>4. Model Training</h4>
+                    <p>Trained six classification models &mdash; Logistic Regression,
+                       Decision Tree, Bagging, Random Forest, Gradient Boosting, and a
+                       Voting ensemble.</p>
+                </div>
+                <div class="sw-timeline-item">
+                    <h4>5. Hyperparameter Tuning</h4>
+                    <p>Tuned every model with GridSearchCV, optimizing for ROC-AUC
+                       across cross-validated folds.</p>
+                </div>
+                <div class="sw-timeline-item">
+                    <h4>6. Model Evaluation &amp; Selection</h4>
+                    <p>Compared all six models on Accuracy, Precision, Recall, F1 and
+                       ROC-AUC, and selected the tuned Random Forest as the production model.</p>
+                </div>
+                <div class="sw-timeline-item">
+                    <h4>7. Deployment</h4>
+                    <p>Wrapped the trained model behind a Flask API and connected it
+                       to this analytics platform for real-time, in-browser predictions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ TECHNOLOGY STACK ============ -->
+    <div class="row justify-content-center mb-5" id="stack">
+        <div class="col-lg-9 text-center sw-reveal">
+            <span class="sw-eyebrow"><span class="dot"></span> The stack</span>
+            <h2 class="mt-3 mb-4">Technology Stack</h2>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <span class="sw-tech-pill"><i class="bi bi-filetype-py"></i> Python</span>
+                <span class="sw-tech-pill"><i class="bi bi-flask"></i> Flask</span>
+                <span class="sw-tech-pill"><i class="bi bi-diagram-3"></i> Scikit-learn</span>
+                <span class="sw-tech-pill"><i class="bi bi-table"></i> Pandas</span>
+                <span class="sw-tech-pill"><i class="bi bi-grid-3x3"></i> NumPy</span>
+                <span class="sw-tech-pill"><i class="bi bi-filetype-html"></i> HTML5</span>
+                <span class="sw-tech-pill"><i class="bi bi-filetype-css"></i> CSS3</span>
+                <span class="sw-tech-pill"><i class="bi bi-filetype-js"></i> JavaScript</span>
+                <span class="sw-tech-pill"><i class="bi bi-bootstrap-fill"></i> Bootstrap 5</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ PROJECT FEATURES ============ -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-9 sw-reveal">
+            <span class="sw-eyebrow"><span class="dot"></span> What's included</span>
+            <h2 class="mt-3 mb-4">Project Features</h2>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="sw-about-card h-100">
+                        <p class="mb-2"><i class="bi bi-check-circle-fill sw-text-accent"></i> Real-time booking cancellation prediction</p>
+                        <p class="mb-2"><i class="bi bi-check-circle-fill sw-text-accent"></i> Interactive analytics dashboard with 10 chart views</p>
+                        <p class="mb-2"><i class="bi bi-check-circle-fill sw-text-accent"></i> Six-model ensemble comparison &amp; selection</p>
+                        <p class="mb-0"><i class="bi bi-check-circle-fill sw-text-accent"></i> GridSearchCV hyperparameter tuning on every model</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="sw-about-card h-100">
+                        <p class="mb-2"><i class="bi bi-check-circle-fill sw-text-accent"></i> Fully responsive, mobile-first interface</p>
+                        <p class="mb-2"><i class="bi bi-check-circle-fill sw-text-accent"></i> Client-side form validation with accessible error states</p>
+                        <p class="mb-2"><i class="bi bi-check-circle-fill sw-text-accent"></i> Data-driven, actionable business recommendations</p>
+                        <p class="mb-0"><i class="bi bi-check-circle-fill sw-text-accent"></i> Flask/Jinja architecture, ready for live model integration</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ DEVELOPER PLACEHOLDER ============ -->
+    <div class="row justify-content-center">
+        <div class="col-lg-6 sw-reveal">
+            <div class="sw-dev-card">
+                <span class="sw-dev-avatar"><i class="bi bi-person-fill"></i></span>
+                <h3 class="mb-1 sw-dev-name">Your Name</h3>
+                <p class="mb-3 sw-dev-role">Full-Stack Developer &amp; ML Engineer</p>
+                <p class="sw-lead sw-dev-bio mx-auto mb-3">
+                    Built StayWise AI end-to-end &mdash; from data cleaning and model
+                    training to this analytics platform. Replace this with your own bio.
+                </p>
+                <div class="sw-social justify-content-center">
+                    <a href="#" aria-label="GitHub profile"><i class="bi bi-github"></i></a>
+                    <a href="#" aria-label="LinkedIn profile"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

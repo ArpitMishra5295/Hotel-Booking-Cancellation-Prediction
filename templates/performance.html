@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block title %}Model Performance{% endblock %}
+{% block body_class %}page-performance{% endblock %}
+
+{% block content %}
+
+<!-- ============ PAGE HEADER ============ -->
+<section class="sw-page-header">
+    <div class="container">
+        <span class="sw-eyebrow on-dark"><span class="dot"></span> Model evaluation</span>
+        <h1 class="mt-3 mb-2">Model Performance</h1>
+        <p class="mb-0 sw-page-header-lead">
+            How the production model was scored, and how it compares against every
+            other model tested during development.
+        </p>
+    </div>
+</section>
+
+<div class="container sw-section-tight">
+
+    <!-- ============ MODEL CARD ============ -->
+    <div class="sw-model-card sw-reveal mb-5">
+        <span class="sw-model-icon"><i class="bi bi-cpu"></i></span>
+        <div class="flex-grow-1">
+            <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                <h3 class="mb-0">Random Forest Classifier</h3>
+                <span class="sw-badge-soft success"><i class="bi bi-check-circle-fill"></i> Production Model</span>
+            </div>
+            <p>200 estimators, tuned via GridSearchCV &mdash; selected as the production
+               model for the best balance of accuracy, interpretability and inference speed
+               across all six models tested.</p>
+        </div>
+        <a href="{{ url_for('prediction') }}" class="btn sw-btn-accent flex-shrink-0">
+            <i class="bi bi-lightning-charge-fill"></i> Try a Prediction
+        </a>
+    </div>
+
+    <!-- ============ METRIC CARDS ============ -->
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-4 mb-5">
+        <div class="col sw-reveal sw-reveal-delay-1">
+            <div class="sw-metric-card">
+                <div class="sw-metric-ring" data-percent="88"><span>88%</span></div>
+                <h4>Accuracy</h4>
+                <p>Correctly classified bookings</p>
+            </div>
+        </div>
+        <div class="col sw-reveal sw-reveal-delay-2">
+            <div class="sw-metric-card">
+                <div class="sw-metric-ring" data-percent="86"><span>86%</span></div>
+                <h4>Precision</h4>
+                <p>Flagged cancellations that were real</p>
+            </div>
+        </div>
+        <div class="col sw-reveal sw-reveal-delay-3">
+            <div class="sw-metric-card">
+                <div class="sw-metric-ring" data-percent="83"><span>83%</span></div>
+                <h4>Recall</h4>
+                <p>Real cancellations that were caught</p>
+            </div>
+        </div>
+        <div class="col sw-reveal sw-reveal-delay-4">
+            <div class="sw-metric-card">
+                <div class="sw-metric-ring" data-percent="84"><span>84%</span></div>
+                <h4>F1 Score</h4>
+                <p>Balance of precision and recall</p>
+            </div>
+        </div>
+        <div class="col sw-reveal sw-reveal-delay-4">
+            <div class="sw-metric-card">
+                <div class="sw-metric-ring" data-percent="95"><span>95%</span></div>
+                <h4>ROC AUC</h4>
+                <p>Ranking risk across every threshold</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ VISUAL DIAGNOSTICS ============ -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6 sw-reveal sw-reveal-delay-1">
+            <div class="sw-chart-card">
+                <div class="sw-chart-card-header">
+                    <div>
+                        <h3>Confusion Matrix</h3>
+                        <div class="sw-chart-sub">Predicted vs. actual booking outcomes</div>
+                    </div>
+                    <button type="button" class="sw-chart-menu"><i class="bi bi-three-dots"></i></button>
+                </div>
+                <div class="sw-chart-placeholder lg">
+                    <i class="bi bi-grid-3x3"></i>
+                    <span class="ph-title">Confusion matrix renders here</span>
+                    <span class="ph-note">True/false positives and negatives on the held-out test set</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 sw-reveal sw-reveal-delay-2">
+            <div class="sw-chart-card">
+                <div class="sw-chart-card-header">
+                    <div>
+                        <h3>ROC Curve</h3>
+                        <div class="sw-chart-sub">True positive rate vs. false positive rate</div>
+                    </div>
+                    <button type="button" class="sw-chart-menu"><i class="bi bi-three-dots"></i></button>
+                </div>
+                <div class="sw-chart-placeholder lg">
+                    <i class="bi bi-graph-up"></i>
+                    <span class="ph-title">ROC curve renders here</span>
+                    <span class="ph-note">Area under the curve: 0.95</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 sw-reveal sw-reveal-delay-3">
+            <div class="sw-chart-card">
+                <div class="sw-chart-card-header">
+                    <div>
+                        <h3>Feature Importance</h3>
+                        <div class="sw-chart-sub">Which booking attributes drive predictions</div>
+                    </div>
+                    <button type="button" class="sw-chart-menu"><i class="bi bi-three-dots"></i></button>
+                </div>
+                <div class="sw-chart-placeholder lg">
+                    <i class="bi bi-bar-chart-steps"></i>
+                    <span class="ph-title">Feature importance chart renders here</span>
+                    <span class="ph-note">Lead time, deposit type, country and ADR rank highest</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 sw-reveal sw-reveal-delay-4">
+            <div class="sw-chart-card">
+                <div class="sw-chart-card-header">
+                    <div>
+                        <h3>Classification Report</h3>
+                        <div class="sw-chart-sub">Per-class precision, recall and F1</div>
+                    </div>
+                    <button type="button" class="sw-chart-menu"><i class="bi bi-three-dots"></i></button>
+                </div>
+                <div class="sw-chart-placeholder lg">
+                    <i class="bi bi-table"></i>
+                    <span class="ph-title">Classification report renders here</span>
+                    <span class="ph-note">Broken down by Not Cancelled / Cancelled</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ MODEL COMPARISON TABLE ============ -->
+    <div class="sw-reveal">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+            <div>
+                <h3 class="mb-1 sw-subsection-title">Model Comparison</h3>
+                <p class="mb-0 sw-subsection-note">Every model tested during development, tuned with GridSearchCV.</p>
+            </div>
+        </div>
+
+        <div class="sw-table-wrap">
+            <div class="table-responsive">
+                <table class="table sw-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Accuracy</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1 Score</th>
+                            <th>ROC AUC</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Random Forest</strong></td>
+                            <td>88.37%</td>
+                            <td>85.52%</td>
+                            <td>82.64%</td>
+                            <td>84.05%</td>
+                            <td>95.20%</td>
+                            <td><span class="sw-badge-soft success"><i class="bi bi-check-circle-fill"></i> Selected</span></td>
+                        </tr>
+                        <tr>
+                            <td>Bagging Classifier</td>
+                            <td>87.95%</td>
+                            <td>84.28%</td>
+                            <td>82.98%</td>
+                            <td>83.62%</td>
+                            <td>94.87%</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Voting Classifier</td>
+                            <td>87.06%</td>
+                            <td>83.92%</td>
+                            <td>80.53%</td>
+                            <td>82.19%</td>
+                            <td>93.81%</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Gradient Boosting</td>
+                            <td>85.24%</td>
+                            <td>79.79%</td>
+                            <td>80.61%</td>
+                            <td>80.20%</td>
+                            <td>93.08%</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Decision Tree</td>
+                            <td>82.86%</td>
+                            <td>75.12%</td>
+                            <td>80.41%</td>
+                            <td>77.67%</td>
+                            <td>91.05%</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Logistic Regression</td>
+                            <td>77.98%</td>
+                            <td>69.12%</td>
+                            <td>73.44%</td>
+                            <td>71.21%</td>
+                            <td>86.34%</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
